@@ -43,6 +43,14 @@ hooksecurefunc("CompactUnitFrame_UpdateName", function(frame)
 	end
 end)
 
+hooksecurefunc("CompactUnitFrame_UpdatePlayerLevelDiff", function(frame)
+	if not frame or frame:IsForbidden() or not frame.unit then return end
+	-- Further processing only for nameplate units
+	if not frame.unit:find("nameplate") then return end
+
+	frame.PlayerLevelDiffFrame:Hide()
+end)
+
 hooksecurefunc("CompactUnitFrame_UpdateSelectionHighlight", function(frame)
 	if not frame or frame:IsForbidden() or not frame.unit then return end
 	-- Further processing only for nameplate units
@@ -276,10 +284,6 @@ local function HandleNamePlateAdded(unit)
 
 	SkinCastbar(frame.CastBarsContainer.castBar)
 	SkinHealthBar(frame.HealthBarsContainer)
-
-	if frame.PlayerLevelDiffFrame then
-		frame.PlayerLevelDiffFrame:SetAlpha(0)
-	end
 
 	frame:HookScript("OnSizeChanged", function()
 		if frame.AurasFrame then
