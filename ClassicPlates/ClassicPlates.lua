@@ -247,6 +247,12 @@ local function SkinCastbar(frame)
 		frame.Spark:Hide()
 	end)
 
+	hooksecurefunc(frame, "HandleInterruptOrSpellFailed", function(self, _, event)
+		if self.Text then
+			self.Text:SetText(event == "UNIT_SPELLCAST_FAILED" and FAILED or INTERRUPTED)
+		end
+	end)
+
 	hooksecurefunc(frame, "SetIsHighlightedCastTarget", function(self)
 		if self.CastTargetIndicator then
 			self.CastTargetIndicator:Hide()
