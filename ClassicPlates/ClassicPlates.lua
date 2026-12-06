@@ -249,7 +249,11 @@ local function SkinCastbar(frame)
 
 	hooksecurefunc(frame, "HandleInterruptOrSpellFailed", function(self, _, event)
 		if self.Text then
-			self.Text:SetText(event == "UNIT_SPELLCAST_FAILED" and FAILED or INTERRUPTED)
+			if event == "UNIT_SPELLCAST_FAILED" then
+				self.Text:SetText(FAILED)
+			else
+				self.Text:SetText(INTERRUPTED)
+			end
 		end
 	end)
 
