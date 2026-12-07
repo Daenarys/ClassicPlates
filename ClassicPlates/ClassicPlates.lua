@@ -168,12 +168,6 @@ hooksecurefunc(NamePlateClassificationFrameMixin, "UpdateClassificationIndicator
 	end
 end)
 
-hooksecurefunc(NamePlateUnitFrameMixin, "UpdateBehindCamera", function(self)
-	if self:IsForbidden() then return end
-
-	self.behindCameraIcon:SetAlpha(0)
-end)
-
 hooksecurefunc(NamePlateUnitFrameMixin, "UpdateAnchors", function(self)
 	if self:IsForbidden() then return end
 
@@ -213,6 +207,12 @@ hooksecurefunc(NamePlateUnitFrameMixin, "UpdateAnchors", function(self)
 	end
 end)
 
+hooksecurefunc(NamePlateUnitFrameMixin, "UpdateBehindCamera", function(self)
+	if self:IsForbidden() then return end
+
+	self.behindCameraIcon:SetAlpha(0)
+end)
+
 local function SkinCastbar(frame)
 	if frame:IsForbidden() then return end
 
@@ -239,6 +239,18 @@ local function SkinCastbar(frame)
 
 		if self.ImportantCastFlashAnim then
 			self.ImportantCastFlashAnim:SetPlaying(false)
+		end
+	end)
+
+	frame:HookScript("OnEvent", function(self, event, ...)
+		if event == "UNIT_SPELLCAST_FAILED" or event == "UNIT_SPELLCAST_INTERRUPTED" then
+			if self.Text then
+				if event == "UNIT_SPELLCAST_FAILED" then
+					self.Text:SetText(FAILED)
+				else
+					self.Text:SetText(INTERRUPTED)
+				end
+			end
 		end
 	end)
 end
