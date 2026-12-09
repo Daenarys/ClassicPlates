@@ -145,7 +145,7 @@ hooksecurefunc(NamePlateCastingBarMixin, "ApplyStyleAndAnchoring", function(self
 		self.BorderShield:SetSize(18, 20)
 		self.Icon:SetSize(18, 18)
 	else
-		self.BorderShield:SetSize(12, 14)
+		self.BorderShield:SetSize(14, 16)
 		self.Icon:SetSize(14, 14)
 	end
 end)
