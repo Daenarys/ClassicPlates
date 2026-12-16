@@ -230,18 +230,6 @@ local function SkinCastbar(frame)
 			self.ImportantCastFlashAnim:SetPlaying(false)
 		end
 	end)
-
-	frame:HookScript("OnEvent", function(self, event, ...)
-		if event == "UNIT_SPELLCAST_FAILED" or event == "UNIT_SPELLCAST_INTERRUPTED" then
-			if self.Text then
-				if event == "UNIT_SPELLCAST_FAILED" then
-					self.Text:SetText(FAILED)
-				else
-					self.Text:SetText(INTERRUPTED)
-				end
-			end
-		end
-	end)
 end
 
 local function SkinHealthBar(frame)
