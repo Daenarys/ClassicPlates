@@ -142,10 +142,10 @@ hooksecurefunc(NamePlateCastingBarMixin, "ApplyStyleAndAnchoring", function(self
 	PixelUtil.SetPoint(self.Text, "BOTTOMRIGHT", self, "BOTTOMRIGHT", 0, -1)
 
 	if ClassicPlatesDB.largerPlates then
-		PixelUtil.SetSize(self.BorderShield, 19, 22)
+		PixelUtil.SetSize(self.BorderShield, 20, 22)
 		PixelUtil.SetSize(self.Icon, 20, 20)
 	else
-		PixelUtil.SetSize(self.BorderShield, 13, 16)
+		PixelUtil.SetSize(self.BorderShield, 14, 16)
 		PixelUtil.SetSize(self.Icon, 14, 14)
 	end
 end)
