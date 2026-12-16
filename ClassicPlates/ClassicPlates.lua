@@ -142,11 +142,11 @@ hooksecurefunc(NamePlateCastingBarMixin, "ApplyStyleAndAnchoring", function(self
 	PixelUtil.SetPoint(self.Text, "BOTTOMRIGHT", self, "BOTTOMRIGHT", 0, -1)
 
 	if ClassicPlatesDB.largerPlates then
-		self.BorderShield:SetSize(18, 20)
-		self.Icon:SetSize(18, 18)
+		PixelUtil.SetSize(self.BorderShield, 18, 20)
+		PixelUtil.SetSize(self.Icon, 18, 18)
 	else
-		self.BorderShield:SetSize(14, 16)
-		self.Icon:SetSize(14, 14)
+		PixelUtil.SetSize(self.BorderShield, 14, 16)
+		PixelUtil.SetSize(self.Icon, 14, 14)
 	end
 end)
 
@@ -174,16 +174,16 @@ hooksecurefunc(NamePlateUnitFrameMixin, "UpdateAnchors", function(self)
 	self.ClassificationFrame:ClearAllPoints()
 	if ClassicPlatesDB.largerPlates then
 		self.CastBarsContainer:SetHeight(22)
-		self.CastBarsContainer:SetPoint("BOTTOMLEFT", self, "BOTTOMLEFT")
-		self.CastBarsContainer:SetPoint("BOTTOMRIGHT", self, "BOTTOMRIGHT")
+		PixelUtil.SetPoint(self.CastBarsContainer, "BOTTOMLEFT", self, "BOTTOMLEFT", 0, 0)
+		PixelUtil.SetPoint(self.CastBarsContainer, "BOTTOMRIGHT", self, "BOTTOMRIGHT", 0, 0)
 		self.CastBarsContainer.castBar.Text:SetTextHeight(15)
 		self.ClassificationFrame:SetPoint("RIGHT", self.HealthBarsContainer, "LEFT", -2, 0)
 		PixelUtil.SetHeight(self.HealthBarsContainer, 15)
 		self.name:SetFontObject("CpSystemFont_LargeNamePlate")
 	else
 		self.CastBarsContainer:SetHeight(12)
-		self.CastBarsContainer:SetPoint("BOTTOMLEFT", self, "BOTTOMLEFT", 26, 0)
-		self.CastBarsContainer:SetPoint("BOTTOMRIGHT", self, "BOTTOMRIGHT", -26, 0)
+		PixelUtil.SetPoint(self.CastBarsContainer, "BOTTOMLEFT", self, "BOTTOMLEFT", 26, 0)
+		PixelUtil.SetPoint(self.CastBarsContainer, "BOTTOMRIGHT", self, "BOTTOMRIGHT", -26, 0)
 		self.CastBarsContainer.castBar.Text:SetTextHeight(11)
 		self.ClassificationFrame:SetPoint("RIGHT", self.HealthBarsContainer, "LEFT")
 		PixelUtil.SetHeight(self.HealthBarsContainer, 6)
@@ -214,16 +214,6 @@ end)
 
 local function SkinCastbar(frame)
 	if frame:IsForbidden() then return end
-
-	hooksecurefunc(frame, "HandleInterruptOrSpellFailed", function(self, _, event)
-		if self.Text then
-			if event == "UNIT_SPELLCAST_FAILED" then
-				self.Text:SetText(FAILED)
-			else
-				self.Text:SetText(INTERRUPTED)
-			end
-		end
-	end)
 
 	hooksecurefunc(frame, "SetIsHighlightedCastTarget", function(self)
 		if self.CastTargetIndicator then
