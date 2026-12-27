@@ -215,7 +215,14 @@ end)
 local function SkinCastbar(frame)
 	if frame:IsForbidden() then return end
 
+	hooksecurefunc(frame, "PlayInterruptAnims", function(self)
+		self.interruptHandled = true
+	end)
+
 	hooksecurefunc(frame, "HandleInterruptOrSpellFailed", function(self, _, event)
+		if not self.interruptHandled then return end
+		self.interruptHandled = nil
+
 		if self.Text then
 			if event == "UNIT_SPELLCAST_FAILED" then
 				self.Text:SetText(FAILED)
